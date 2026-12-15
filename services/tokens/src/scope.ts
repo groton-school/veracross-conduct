@@ -1,7 +1,9 @@
 import * as Veracross from '@groton/veracross-api';
 
 export const scope = [
-  Veracross.Data.Behavior.LIST_SCOPE,
+  Veracross.Data.Students.LIST_SCOPE,
+  Veracross.Data.Relationships.LIST_SCOPE,
+  Veracross.Data.Students.READ_SCOPE,
   Veracross.Data.Academics.Config.GradingPeriods.LIST_SCOPE,
-  Veracross.Data.Students.READ_SCOPE
+  Veracross.Data.Behavior.LIST_SCOPE
 ].join(' ');

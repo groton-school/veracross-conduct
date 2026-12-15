@@ -1,7 +1,7 @@
 'use client';
 
-import type { IncidentCollection } from '@/Actions/getBehavior';
 import type { Period } from '@/Actions/getGradingPeriods';
+import type { IncidentCollection } from '@/Actions/getIncidents';
 import { Placeholder } from 'react-bootstrap';
 import { CollectionSkeleton, IncidentGroup } from './Incident/Collection';
 

@@ -14,7 +14,13 @@ const eslintConfig = defineConfig([
     'out/**',
     'build/**',
     'next-env.d.ts'
-  ])
+  ]),
+  {
+    files: ['**/*.tsx'],
+    rules: {
+      '@typescript-eslint/explicit-function-return-type': 'error'
+    }
+  }
 ]);
 
 export default eslintConfig;

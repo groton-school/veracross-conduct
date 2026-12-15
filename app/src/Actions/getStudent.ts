@@ -3,9 +3,13 @@
 import { Veracross } from '@delegated-token/veracross';
 import { cacheLife } from 'next/cache';
 
-export type Student = Veracross.Data.Students.ReadStudent;
+export type Student = Omit<
+  Veracross.Data.Students.ReadStudentExpanded,
+  // exclude unused and mismatched properties
+  'name_prefix' | 'name_suffix' | 'sort_key' | 'current_location' | 'campus'
+>;
 
-export async function getStudent(id: number) {
+export async function getStudent(id: number): Promise<Student | undefined> {
   'use cache';
   cacheLife('hours');
   return await Veracross.Data.Students.read({

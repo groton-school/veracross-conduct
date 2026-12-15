@@ -10,6 +10,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@battis/lazy-firestore": "^1.4.0",
     "@battis/typescript-tricks": "^0.8.12",
     "@delegated-token/veracross": "catalog:prod",
     "@google-cloud/firestore": "^9.4.1",
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@battis/eslint": "^3.0.10",
     "@battis/workspace": "catalog:dev",
+    "@groton/veracross-api": "catalog:prod",
     "@types/bootstrap": "^5.2.11",
     "@types/node": "catalog:dev",
     "@types/react": "^19.3.3",

@@ -1,6 +1,6 @@
 'use client';
 
-import type { Incident } from '@/Actions/getBehavior';
+import type { Incident } from '@/Actions/getIncidents';
 import { Placeholder } from 'react-bootstrap';
 
 type Props = {

@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@delegated-token/veracross": "catalog:prod",
-    "@groton/veracross-api": "^0.0.16"
+    "@groton/veracross-api": "catalog:prod"
   },
   "devDependencies": {
     "@battis/workspace": "catalog:dev",

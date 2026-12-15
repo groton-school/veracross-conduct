@@ -1,6 +1,6 @@
 'use client';
 
-import { IncidentCollection } from '@/Actions/getBehavior';
+import { IncidentCollection } from '@/Actions/getIncidents';
 import { ascendingOrder } from '@battis/typescript-tricks';
 import { Placeholder, Table } from 'react-bootstrap';
 import { Detail, DetailSkeleton } from './Detail';

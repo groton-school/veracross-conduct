@@ -2,7 +2,7 @@
 
 import { Placeholder } from 'react-bootstrap';
 
-export function StudentSkeleton() {
+export function DetailSkeleton() {
   return (
     <Placeholder as={'h1'} animation="glow">
       <Placeholder xs={4} /> <Placeholder xs={5} />
