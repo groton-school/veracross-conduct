@@ -1,25 +1,39 @@
 {
-  "name": "veracross-demerits",
-  "version": "0.1.0",
+  "name": "@groton/veracross-demerits",
+  "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.5.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "build": "run-s build:*",
+    "build:scope": "vc scopes ./app/src ./services/tokens/src/scope.ts @delegated-token/veracross",
+    "build:compile": "turbo build",
+    "deploy": "run-s deploy:*",
+    "deploy:build": "run-s build",
+    "deploy:clean": "del ./out",
+    "deploy:prepare-prune": "swap-gitignore prune",
+    "deploy:prune": "run-p services:*",
+    "deploy:gcloudignore": "cp ./.gcloudignore ./out/app/",
+    "deploy:cleanup-prune": "swap-gitignore commit",
+    "deploy:require-gcloud-auth": "require-gcloud-auth",
+    "deploy:terraform": "op-terraform apply",
+    "gcp-build": "turbo build",
+    "start": "turbo start --env-mode=loose",
+    "release": "turbo --concurrency 1 release",
+    "services:tokens": "SERVICE=\"tokens\" run-s prune:*",
+    "services:app": "SERVICE=\"app\" run-s prune:*",
+    "prune:turbo": "turbo prune $SERVICE --out-dir ./out/$SERVICE",
+    "prune:gcloudignore": "cp ./.gcloudignore ./out/$SERVICE/"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.1",
-    "typescript": "^5"
+    "@battis/commit": "^0.0.12",
+    "@battis/eslint": "^3.0.10",
+    "@battis/prettier": "^2.0.13",
+    "@groton/terraform": "^2.1.0",
+    "del-cli": "catalog:dev",
+    "npm-run-all": "^4.1.5"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
+  "dependencies": {
+    "turbo": "^2.11.14"
+  }
 }
