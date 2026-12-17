@@ -1,4 +1,4 @@
-import * as Veracross from '@groton/veracross-api';
+import { Veracross } from '@delegated-token/veracross';
 
 export const scope = [
   Veracross.Data.Students.LIST_SCOPE,
