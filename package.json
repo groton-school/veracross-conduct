@@ -25,13 +25,13 @@
     "prune:gcloudignore": "cp ./.gcloudignore ./out/$SERVICE/"
   },
   "dependencies": {
-    "turbo": "^2.11.14"
+    "turbo": "^2.11.16"
   },
   "devDependencies": {
     "@battis/commit": "^0.0.12",
     "@battis/eslint": "^3.0.10",
     "@battis/prettier": "^2.0.13",
-    "@groton/terraform": "^2.1.0",
+    "@groton/terraform": "^2.1.2",
     "del-cli": "catalog:dev",
     "npm-run-all": "^4.1.5"
   },
