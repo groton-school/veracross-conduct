@@ -1,6 +1,6 @@
 import { getStudent } from '@/Actions/getStudent';
 import { Student } from '@/Components/Student';
-import { Impersonate } from '@/Components/Utility/Impersonate';
+import { Impersonate } from '@delegated-token/authjs-veracross-impersonation/consumer/Impersonate';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
@@ -10,7 +10,7 @@ type Props = PageProps<'/student/[student_id]'>;
 
 export default async function Page(props: Props) {
   return (
-    <Impersonate role="families">
+    <Impersonate>
       <Suspense>
         <Loader {...props} />
       </Suspense>

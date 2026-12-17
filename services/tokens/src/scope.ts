@@ -6,4 +6,4 @@ export const scope = [
   Veracross.Data.Students.READ_SCOPE,
   Veracross.Data.Academics.Config.GradingPeriods.LIST_SCOPE,
   Veracross.Data.Behavior.LIST_SCOPE
-].join(' ');
+];

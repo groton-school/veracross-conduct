@@ -1,5 +1,5 @@
 import { Advisor } from '@/Components/Advisor';
-import { Impersonate } from '@/Components/Utility/Impersonate';
+import { Impersonate } from '@delegated-token/authjs-veracross-impersonation/consumer/Impersonate';
 
 export const instant = false;
 
