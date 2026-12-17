@@ -7,6 +7,7 @@ import { StudentCollection } from '../StudentCollection';
 
 export async function Children({ id }: IdProps) {
   const children = await getChildren(id);
+  // TODO look up household name
   return (
     <>
       <h1>My Children</h1>

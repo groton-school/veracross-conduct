@@ -1,5 +1,6 @@
 import { auth } from '@/auth';
 
+// TODO: verify actual security role assignments
 export type Role =
   'admissions_families' | 'families' | 'program_families' | 'faculty';
 
