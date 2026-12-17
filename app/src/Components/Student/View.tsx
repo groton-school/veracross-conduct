@@ -6,6 +6,7 @@ import { Props } from './Props';
 
 export function View({ student }: Props) {
   if (!student) {
+    // FIXME implement proper error handling
     throw new Error();
   }
   return (

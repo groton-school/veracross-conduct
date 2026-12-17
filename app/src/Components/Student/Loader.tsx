@@ -5,6 +5,7 @@ import { View } from './View';
 
 export async function Loader({ id, ...props }: Props) {
   if (!id) {
+    // FIXME implement proper error handling
     throw new Error();
   }
   const student = await getStudent(id);
