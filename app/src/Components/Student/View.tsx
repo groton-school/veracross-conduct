@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { Spinner } from 'react-bootstrap';
 import { Props } from './Props';
 
-export function StudentSummary({ student }: Props) {
+export function View({ student }: Props) {
   if (!student) {
     throw new Error();
   }

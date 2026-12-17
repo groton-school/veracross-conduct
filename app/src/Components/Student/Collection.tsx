@@ -11,7 +11,7 @@ type Props = {
   }[];
 };
 
-export function StudentCollection({ collection }: Props) {
+export function Collection({ collection }: Props) {
   if (collection.length > 0) {
     return (
       <Tab.Container defaultActiveKey={collection[0].id}>

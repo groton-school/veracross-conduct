@@ -1,9 +1,9 @@
 import { getAdvisees } from '@/Actions/getAdvisees';
 import { Student } from '@/Components/Student';
+import { Collection } from '@/Components/Student/Collection';
 import { IdProps } from '@/lib/IdProps';
 import { name } from '@/lib/name';
 import { ascendingOrder } from '@battis/typescript-tricks';
-import { StudentCollection } from '../StudentCollection';
 
 export async function Advisees({ id }: IdProps) {
   const advisees = await getAdvisees(id);
@@ -15,7 +15,7 @@ export async function Advisees({ id }: IdProps) {
   return (
     <>
       <h1>{advisor.replace(/,.*$/, '')} Advisory</h1>
-      <StudentCollection
+      <Collection
         collection={ascendingOrder(advisees)
           .by('last_name')
           .map((student) => ({

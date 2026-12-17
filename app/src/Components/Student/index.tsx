@@ -1,16 +1,16 @@
 import { Suspense } from 'react';
+import { Loader } from './Loader';
 import { Props } from './Props';
-import { StudentLoader } from './StudentLoader';
-import { StudentSummary } from './StudentSummary';
+import { View } from './View';
 
 export function Student({ id, student, ...props }: Props) {
   return (
     <>
       {student ? (
-        <StudentSummary student={student} {...props} />
+        <View student={student} {...props} />
       ) : (
         <Suspense>
-          <StudentLoader id={id} {...props} />{' '}
+          <Loader id={id} {...props} />{' '}
         </Suspense>
       )}
     </>

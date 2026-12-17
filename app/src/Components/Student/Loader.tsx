@@ -1,15 +1,15 @@
 import { getStudent } from '@/Actions/getStudent';
 import { notFound } from 'next/navigation';
 import { Props } from './Props';
-import { StudentSummary } from './StudentSummary';
+import { View } from './View';
 
-export async function StudentLoader({ id, ...props }: Props) {
+export async function Loader({ id, ...props }: Props) {
   if (!id) {
     throw new Error();
   }
   const student = await getStudent(id);
   if (student) {
-    return <StudentSummary student={student} {...props} />;
+    return <View student={student} {...props} />;
   }
   notFound();
 }

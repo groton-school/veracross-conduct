@@ -1,9 +1,9 @@
 import { getChildren } from '@/Actions/getChildren';
+import { Student } from '@/Components/Student';
+import { Collection } from '@/Components/Student/Collection';
 import { IdProps } from '@/lib/IdProps';
 import { name } from '@/lib/name';
 import { ascendingOrder } from '@battis/typescript-tricks';
-import { Student } from '../Student';
-import { StudentCollection } from '../StudentCollection';
 
 export async function Children({ id }: IdProps) {
   const children = await getChildren(id);
@@ -12,7 +12,7 @@ export async function Children({ id }: IdProps) {
   return (
     <>
       <h1>My Children</h1>
-      <StudentCollection
+      <Collection
         collection={ascendingOrder(children)
           .by('email_1')
           .map((child) => ({
