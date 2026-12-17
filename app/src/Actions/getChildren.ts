@@ -1,22 +1,20 @@
 'use server';
 
 import { Veracross } from '@delegated-token/veracross';
-import type { Student } from './getStudent';
+import { getStudent, type VCStudent } from './getStudent';
 
-export async function getChildren(person_id: number): Promise<Student[]> {
+export async function getChildren(person_id: number): Promise<VCStudent[]> {
   const children = (
     await Veracross.Data.Relationships.list({
       query: { person_id }
     })
-  ).filter((child) => child.parent_portal_access);
+  ).filter((relationship) => relationship.parent_portal_access);
   return (
-    await Promise.all(
-      children.map((child) =>
-        Veracross.Data.Students.read({
-          id: child.id,
-          header: { 'X-API-Value-Lists': 'include' }
-        })
-      )
+    await Promise.allSettled(
+      children.map((relationship) => getStudent(relationship.related_person_id))
     )
-  ).filter((student) => !!student);
+  )
+    .filter((p) => p.status === 'fulfilled')
+    .map((p) => p.value)
+    .filter((v) => !!v);
 }

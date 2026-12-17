@@ -1,20 +1,18 @@
 import { getCurrentUserId } from '@/Actions/getCurrentUserId';
-import { Detail } from '@/Components/Student/Detail';
-import { DetailSkeleton } from '@/Components/Student/DetailSkeleton';
-import { Suspense } from 'react';
+import { getStudent } from '@/Actions/getStudent';
+import { Student } from '@/Components/Student';
+import { notFound, unauthorized } from 'next/navigation';
 
-export default function StudentView() {
-  return (
-    <Suspense fallback={<DetailSkeleton />}>
-      <Loader />
-    </Suspense>
-  );
-}
+export const instant = false;
 
-async function Loader() {
+export default async function Page() {
   const id = await getCurrentUserId();
   if (id) {
-    return <Detail id={id} />;
+    const student = await getStudent(id);
+    if (student) {
+      return <Student student={student} />;
+    }
+    notFound();
   }
-  return null;
+  unauthorized();
 }

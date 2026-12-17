@@ -5,7 +5,7 @@ import { ArrayElement } from '@battis/typescript-tricks';
 import { Veracross } from '@delegated-token/veracross';
 import { cacheLife } from 'next/cache';
 
-export type Period =
+export type VCGradingPeriod =
   ArrayElement<Veracross.Data.Academics.Config.GradingPeriods.GradingPeriodExpandedCollection>;
 
 export async function getGradingPeriods() {

@@ -1,21 +1,13 @@
-import { getAdvisees } from '@/Actions/getAdvisees';
 import { getCurrentUserId } from '@/Actions/getCurrentUserId';
-import { Collection, Skeleton } from '@/Components/Student/Collection';
-import { Suspense } from 'react';
+import { Advisor } from '@/Components/Advisor';
+import { unauthorized } from 'next/navigation';
 
-export default function AdvisorView() {
-  return (
-    <Suspense fallback={<Skeleton />}>
-      <Loader />
-    </Suspense>
-  );
-}
+export const instant = false;
 
-async function Loader() {
+export default async function Page() {
   const id = await getCurrentUserId();
   if (id) {
-    const advisees = await getAdvisees(id);
-    return <Collection collection={advisees} />;
+    return <Advisor id={id} />;
   }
-  return null;
+  unauthorized();
 }

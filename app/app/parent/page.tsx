@@ -1,21 +1,13 @@
-import { getChildren } from '@/Actions/getChildren';
 import { getCurrentUserId } from '@/Actions/getCurrentUserId';
-import { Collection, Skeleton } from '@/Components/Student/Collection';
-import { Suspense } from 'react';
+import { Parent } from '@/Components/Parent';
+import { unauthorized } from 'next/navigation';
 
-export default function ParentView() {
-  return (
-    <Suspense fallback={<Skeleton />}>
-      <Loader />
-    </Suspense>
-  );
-}
+export const instant = false;
 
-async function Loader() {
+export default async function Page() {
   const id = await getCurrentUserId();
   if (id) {
-    const children = await getChildren(id);
-    return <Collection collection={children} />;
+    return <Parent id={id} />;
   }
-  return null;
+  unauthorized();
 }

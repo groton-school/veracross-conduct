@@ -3,12 +3,12 @@
 import { ArrayElement } from '@battis/typescript-tricks';
 import { Veracross } from '@delegated-token/veracross';
 
-export type Incident =
+export type VCBehavior =
   ArrayElement<Veracross.Data.Behavior.ListBehaviorExpandedCollection>;
-export type IncidentCollection =
+export type VCBehaviorCollection =
   Veracross.Data.Behavior.ListBehaviorExpandedCollection;
 
-export async function getIncidents(student_id: number) {
+export async function getBehavior(student_id: number) {
   return await Veracross.Data.Behavior.list({
     query: { student_id },
     header: { 'X-API-Value-Lists': 'include' }
