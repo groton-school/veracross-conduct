@@ -1,6 +1,7 @@
 import { auth } from '@/auth';
 
 // TODO: verify actual security role assignments
+// Issue URL: https://github.com/groton-school/veracross-demerits/issues/1
 export type Role =
   'admissions_families' | 'families' | 'program_families' | 'faculty';
 
