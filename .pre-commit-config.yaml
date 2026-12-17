@@ -37,7 +37,7 @@ repos:
       - id: commitlint
         stages: [commit-msg]
         additional_dependencies:
-          - "@commitlint/config-pnpm-scopes"
+          - '@commitlint/config-pnpm-scopes'
   - repo: https://github.com/sameeramin/pre-commit-hooks.git
     rev: 4cd0411ec81b23ad2fd3a2f6ecf6c7a1480cfe93 # frozen: v1.0.1
     hooks:
