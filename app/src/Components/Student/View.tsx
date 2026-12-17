@@ -11,7 +11,7 @@ export function View({ student }: Props) {
   }
   return (
     <div>
-      <h1>{name(student)}</h1>
+      <h2>{name(student)}</h2>
       <Suspense fallback={<Spinner />}>
         <Behavior student={student} />
       </Suspense>

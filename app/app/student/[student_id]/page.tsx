@@ -1,5 +1,7 @@
 import { getStudent } from '@/Actions/getStudent';
+import { Behavior } from '@/Components/Behavior';
 import { Student } from '@/Components/Student';
+import { name } from '@/lib/name';
 import { Impersonate } from '@delegated-token/authjs-veracross-impersonation/consumer/Impersonate';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
@@ -22,7 +24,12 @@ async function Loader({ params }: Props) {
   const { student_id } = await params;
   const student = await getStudent(parseInt(student_id));
   if (student) {
-    return <Student student={student} />;
+    return (
+      <>
+        <h1>{name(student)}</h1>
+        <Behavior student={student} />
+      </>
+    );
   }
   notFound();
 }

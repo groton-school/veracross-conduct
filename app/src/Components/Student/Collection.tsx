@@ -16,7 +16,7 @@ export function Collection({ collection }: Props) {
     return (
       <Tab.Container defaultActiveKey={collection[0].id}>
         <Row>
-          <Col sm={2}>
+          <Col sm={3}>
             <Nav variant="pills" className="flex-column">
               {collection.map(({ id, title }) => (
                 <Nav.Item key={id}>
@@ -25,7 +25,7 @@ export function Collection({ collection }: Props) {
               ))}
             </Nav>
           </Col>
-          <Col sm={10}>
+          <Col sm={9}>
             <Tab.Content>
               {collection.map(({ id, content }) => (
                 <Tab.Pane key={id} eventKey={id}>
