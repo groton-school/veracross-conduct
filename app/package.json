@@ -7,6 +7,8 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint",
+    "prepack": "run-s build",
+    "release": "commit-and-tag-version --noBumpWhenEmptyChanges",
     "start": "next start"
   },
   "dependencies": {
@@ -16,7 +18,7 @@
     "@google-cloud/firestore": "^9.4.1",
     "@groton/authjs-default-signin": "^1.0.0",
     "@groton/authjs-firestore-adapter": "^1.1.4",
-    "@groton/authjs-veracross-provider": "^1.0.0",
+    "@groton/authjs-veracross-provider": "^1.1.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
     "next": "16.5.1",
@@ -32,7 +34,7 @@
     "@groton/veracross-api": "catalog:prod",
     "@types/bootstrap": "^5.2.11",
     "@types/node": "catalog:dev",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "16.5.1",

@@ -1,12 +1,11 @@
 import { db } from '@/db';
 import { FirestoreAdapter } from '@groton/authjs-firestore-adapter';
-import Veracross from '@groton/authjs-veracross-provider';
-import type { Authorization } from '@groton/veracross-api';
-import NextAuth, { type DefaultSession } from 'next-auth';
+import Veracross, { VeracrossSession } from '@groton/authjs-veracross-provider';
+import NextAuth from 'next-auth';
 
 declare module 'next-auth' {
   interface Session {
-    user: Authorization.OAuth.Userinfo.UserInfo & DefaultSession['user'];
+    user: VeracrossSession['user'];
   }
 }
 
