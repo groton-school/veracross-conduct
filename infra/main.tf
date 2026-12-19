@@ -130,7 +130,7 @@ module "app" {
 
   project_id         = data.google_project.project.project_id
   region             = module.database.region
-  name               = "demerits"
+  name               = "conduct"
   image              = module.artifacts.uris.app
   min_instance_count = 1
   service_account    = module.runners.emails.app
@@ -149,7 +149,14 @@ module "app" {
     "AUTH_TRUST_HOST"      = "true"
     "AUTH_URL"             = local.service_uris.app
     "AUTH_VERACROSS_ROUTE" = "groton"
-    "DEBUG"                = var.debug
+
+    "SCREEN_STYLES" = var.screen_styles
+    "ALL_STYLES"    = var.all_styles
+    "STUDENT"       = var.student
+    "PARENT"        = var.parent
+    "FACSTAFF"      = var.facstaff
+
+    "DEBUG" = var.debug
   }
   public       = true
   enabled_apis = module.apis.enabled_apis

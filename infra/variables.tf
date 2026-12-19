@@ -37,3 +37,23 @@ variable "debug" {
   type    = string
   default = "false"
 }
+
+variable "student" {
+  type = string
+}
+
+variable "parent" {
+  type = string
+}
+
+variable "facstaff" {
+  type = string
+}
+
+variable "screen_styles" {
+  type = string
+}
+
+variable "all_styles" {
+  type = string
+}

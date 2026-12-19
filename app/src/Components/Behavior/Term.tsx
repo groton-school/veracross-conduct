@@ -14,7 +14,7 @@ export function Term({ period, incidents }: Props) {
         <thead>
           <tr>
             <th className="col-sm-2">Date</th>
-            <th className="col-sm-8">Obligation</th>
+            <th className="col-sm-9">Commitment</th>
             <th className="col-sm-1">Demerits</th>
           </tr>
         </thead>
