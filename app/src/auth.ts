@@ -1,5 +1,4 @@
 import { db } from '@/db';
-import { impersonationSessionProvider } from '@delegated-token/authjs-veracross-impersonation/consumer/impersonationSessionProvider';
 import { FirestoreAdapter } from '@groton/authjs-firestore-adapter';
 import Veracross, { VeracrossSession } from '@groton/authjs-veracross-provider';
 import NextAuth from 'next-auth';
